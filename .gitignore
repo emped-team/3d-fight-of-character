@@ -1,0 +1,18 @@
+# Godot 4 generated cache & exports
+.godot/
+*.translation
+build/
+export_presets.cfg
+
+# Raw unnormalized external 3D/mocap downloads (keep repo clean)
+assets_raw/
+
+# Temporary captures, logs, Python caches, secrets
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.env
+*.env
+*.mp4
+*.mkv

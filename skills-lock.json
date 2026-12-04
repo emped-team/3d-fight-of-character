@@ -1,0 +1,69 @@
+{
+  "skills": {
+    "blender-motion-state-inspection": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "1d765ea4375bd3bd0051dcc534a95d11db305c19ebf80e3de17040c15c12d64a",
+      "installMode": "copy",
+      "skillPath": "skills/blender-motion-state-inspection/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "build-rigged-game-assets": {
+      "commit": "ab4dfba75a271cb95db22e0f198124343cbb0166",
+      "computedHash": "787637857f1126f865ecd713c76f16eb714f6c097bb2fea479e36bb9f5424863",
+      "installMode": "copy",
+      "skillPath": "agent-skills/game-development/build-rigged-game-assets/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "game-dev-combat-animation": {
+      "commit": "ab4dfba75a271cb95db22e0f198124343cbb0166",
+      "computedHash": "5c77feb9bdba3a9a109c2124b2dabaebe3648866714c95006f53f3fd304ac1e5",
+      "installMode": "copy",
+      "skillPath": "agent-skills/game-combat/game-dev-combat-animation/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "game-feel": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "7b028b48ac7ed34951296f0d0265283f097dff0a6165441caae6135c9b9d7a2d",
+      "installMode": "copy",
+      "skillPath": "skills/disciplines/game-feel/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "godot-3d-essentials": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "9fd943c3914270723fe43fa9ced463ff84726957e917cf9bde6d267fc59a4118",
+      "installMode": "copy",
+      "skillPath": "skills/godot/godot-3d-essentials/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "godot-animation": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "1ed248a1ae66b38c3b890869daad3e2f8ea3b8cd975b51048105bc6fe78fec66",
+      "installMode": "copy",
+      "skillPath": "skills/godot/godot-animation/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "godot-gdscript-headless-testing": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "e9ca1de0c0da46e65669f3cb80552f1f3a6f3e9de9a19ff8dff2c20d3bbc4566",
+      "installMode": "copy",
+      "skillPath": "skills/godot/godot-gdscript-headless-testing/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "godot-shaders": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "7f8d0c8c3e026ed12e51ac350d67de4f99c22f4cd9bc9dc26155423f63c9549a",
+      "installMode": "copy",
+      "skillPath": "skills/godot/godot-shaders/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
