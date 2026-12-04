@@ -3,38 +3,47 @@
   "roster_id": "lee_sin",
   "asset_role": "character",
   "source": {
-    "input_filename": "AnimationLibrary_Godot_Standard.gltf",
-    "input_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
-    "license": "CC0 1.0 Universal (Quaternius Universal Animation Library)",
-    "scale_factor_applied": 0.962423
+    "input_filename": "masc_vroid.vrm",
+    "input_sha256": "ac5e30b9f875b54b13cddbe86d6351b4a8d2d418c2f885d89199281ad5c937cb",
+    "scale_factor_applied": 1.009552,
+    "yaw_deg_applied": 180.0
   },
   "runtime_glb": {
     "filename": "model.glb",
-    "file_size_bytes": 3717092,
-    "file_size_mb": 3.5449
+    "file_size_bytes": 3821460,
+    "file_size_mb": 3.6444
   },
-  "normalized_at_utc": "2026-12-04T02:17:11.440574+00:00",
+  "normalized_at_utc": "2026-12-04T05:21:20.667951+00:00",
   "blender_version": "5.3.0",
   "metrics": {
     "target_height_m": 1.76,
     "height_m": 1.76,
-    "ground_offset_y_m": -0.0,
+    "ground_offset_y_m": 0.0,
     "facing": "+Z",
-    "vertex_count": 12605,
-    "triangle_count": 16015,
-    "mesh_count": 4,
-    "material_count": 9,
+    "vertex_count": 13855,
+    "triangle_count": 25204,
+    "mesh_count": 9,
+    "material_count": 17,
     "material_names": [
-      "Lee_CrimsonSashCloth",
-      "Lee_FaceSkin",
-      "Lee_BodySkin",
-      "Lee_HandWrapCloth",
-      "Lee_MonkTrousersCloth",
-      "Lee_BootCloth",
-      "Lee_HairMat",
-      "Lee_GoldMetal",
-      "Lee_LegWrapCloth"
+      "LeeSin_Body_00_SKIN",
+      "LeeSin_Hair",
+      "LeeSin_FaceMouth",
+      "LeeSin_EyeIris",
+      "LeeSin_EyeHighlight",
+      "LeeSin_Face_00_SKIN",
+      "LeeSin_EyeWhite",
+      "LeeSin_FaceBrow",
+      "LeeSin_FaceEyeline",
+      "LeeSin_AnkleWrap",
+      "LeeSin_Blindfold",
+      "LeeSin_Hair_Braid",
+      "LeeSin_Gold",
+      "LeeSin_Sash",
+      "LeeSin_Shoes",
+      "LeeSin_Bottoms",
+      "LeeSin_Wrap"
     ],
+    "shape_key_count": 58,
     "has_uv": true,
     "max_influences_per_vertex": 4,
     "has_negative_scale": false
@@ -42,12 +51,13 @@
   "skeleton": {
     "profile": "SkeletonProfileHumanoid",
     "armature_name": "GeneralSkeleton",
-    "total_bones": 60,
-    "humanoid_bones_mapped": 53,
+    "total_bones": 73,
+    "humanoid_bones_mapped": 55,
     "humanoid_bones": [
       "Chest",
       "Head",
       "Hips",
+      "LeftEye",
       "LeftFoot",
       "LeftHand",
       "LeftIndexDistal",
@@ -72,6 +82,7 @@
       "LeftUpperArm",
       "LeftUpperLeg",
       "Neck",
+      "RightEye",
       "RightFoot",
       "RightHand",
       "RightIndexDistal",
@@ -101,59 +112,60 @@
     ],
     "five_finger_rig": true,
     "bone_rename_map": {
-      "root": "Root",
-      "DEF-hips": "Hips",
-      "DEF-spine.001": "Spine",
-      "DEF-thigh.L": "LeftUpperLeg",
-      "DEF-thigh.R": "RightUpperLeg",
-      "DEF-spine.002": "Chest",
-      "DEF-shin.L": "LeftLowerLeg",
-      "DEF-shin.R": "RightLowerLeg",
-      "DEF-spine.003": "UpperChest",
-      "DEF-foot.L": "LeftFoot",
-      "DEF-foot.R": "RightFoot",
-      "DEF-neck": "Neck",
-      "DEF-shoulder.L": "LeftShoulder",
-      "DEF-shoulder.R": "RightShoulder",
-      "DEF-toe.L": "LeftToes",
-      "DEF-toe.R": "RightToes",
-      "DEF-head": "Head",
-      "DEF-upper_arm.L": "LeftUpperArm",
-      "DEF-upper_arm.R": "RightUpperArm",
-      "DEF-forearm.L": "LeftLowerArm",
-      "DEF-forearm.R": "RightLowerArm",
-      "DEF-hand.L": "LeftHand",
-      "DEF-hand.R": "RightHand",
-      "DEF-f_index.01.L": "LeftIndexProximal",
-      "DEF-f_middle.01.L": "LeftMiddleProximal",
-      "DEF-f_pinky.01.L": "LeftLittleProximal",
-      "DEF-f_ring.01.L": "LeftRingProximal",
-      "DEF-thumb.01.L": "LeftThumbMetacarpal",
-      "DEF-f_index.01.R": "RightIndexProximal",
-      "DEF-f_middle.01.R": "RightMiddleProximal",
-      "DEF-f_pinky.01.R": "RightLittleProximal",
-      "DEF-f_ring.01.R": "RightRingProximal",
-      "DEF-thumb.01.R": "RightThumbMetacarpal",
-      "DEF-f_index.02.L": "LeftIndexIntermediate",
-      "DEF-f_middle.02.L": "LeftMiddleIntermediate",
-      "DEF-f_pinky.02.L": "LeftLittleIntermediate",
-      "DEF-f_ring.02.L": "LeftRingIntermediate",
-      "DEF-thumb.02.L": "LeftThumbProximal",
-      "DEF-f_index.02.R": "RightIndexIntermediate",
-      "DEF-f_middle.02.R": "RightMiddleIntermediate",
-      "DEF-f_pinky.02.R": "RightLittleIntermediate",
-      "DEF-f_ring.02.R": "RightRingIntermediate",
-      "DEF-thumb.02.R": "RightThumbProximal",
-      "DEF-f_index.03.L": "LeftIndexDistal",
-      "DEF-f_middle.03.L": "LeftMiddleDistal",
-      "DEF-f_pinky.03.L": "LeftLittleDistal",
-      "DEF-f_ring.03.L": "LeftRingDistal",
-      "DEF-thumb.03.L": "LeftThumbDistal",
-      "DEF-f_index.03.R": "RightIndexDistal",
-      "DEF-f_middle.03.R": "RightMiddleDistal",
-      "DEF-f_pinky.03.R": "RightLittleDistal",
-      "DEF-f_ring.03.R": "RightRingDistal",
-      "DEF-thumb.03.R": "RightThumbDistal"
+      "J_Bip_C_Hips": "Hips",
+      "J_Bip_C_Spine": "Spine",
+      "J_Bip_C_Chest": "Chest",
+      "J_Bip_C_UpperChest": "UpperChest",
+      "J_Bip_C_Neck": "Neck",
+      "J_Bip_C_Head": "Head",
+      "J_Adj_L_FaceEye": "LeftEye",
+      "J_Adj_R_FaceEye": "RightEye",
+      "J_Bip_L_Shoulder": "LeftShoulder",
+      "J_Bip_L_UpperArm": "LeftUpperArm",
+      "J_Bip_L_LowerArm": "LeftLowerArm",
+      "J_Bip_L_Hand": "LeftHand",
+      "J_Bip_L_Index1": "LeftIndexProximal",
+      "J_Bip_L_Index2": "LeftIndexIntermediate",
+      "J_Bip_L_Index3": "LeftIndexDistal",
+      "J_Bip_L_Little1": "LeftLittleProximal",
+      "J_Bip_L_Little2": "LeftLittleIntermediate",
+      "J_Bip_L_Little3": "LeftLittleDistal",
+      "J_Bip_L_Middle1": "LeftMiddleProximal",
+      "J_Bip_L_Middle2": "LeftMiddleIntermediate",
+      "J_Bip_L_Middle3": "LeftMiddleDistal",
+      "J_Bip_L_Ring1": "LeftRingProximal",
+      "J_Bip_L_Ring2": "LeftRingIntermediate",
+      "J_Bip_L_Ring3": "LeftRingDistal",
+      "J_Bip_L_Thumb1": "LeftThumbMetacarpal",
+      "J_Bip_L_Thumb2": "LeftThumbProximal",
+      "J_Bip_L_Thumb3": "LeftThumbDistal",
+      "J_Bip_R_Shoulder": "RightShoulder",
+      "J_Bip_R_UpperArm": "RightUpperArm",
+      "J_Bip_R_LowerArm": "RightLowerArm",
+      "J_Bip_R_Hand": "RightHand",
+      "J_Bip_R_Index1": "RightIndexProximal",
+      "J_Bip_R_Index2": "RightIndexIntermediate",
+      "J_Bip_R_Index3": "RightIndexDistal",
+      "J_Bip_R_Little1": "RightLittleProximal",
+      "J_Bip_R_Little2": "RightLittleIntermediate",
+      "J_Bip_R_Little3": "RightLittleDistal",
+      "J_Bip_R_Middle1": "RightMiddleProximal",
+      "J_Bip_R_Middle2": "RightMiddleIntermediate",
+      "J_Bip_R_Middle3": "RightMiddleDistal",
+      "J_Bip_R_Ring1": "RightRingProximal",
+      "J_Bip_R_Ring2": "RightRingIntermediate",
+      "J_Bip_R_Ring3": "RightRingDistal",
+      "J_Bip_R_Thumb1": "RightThumbMetacarpal",
+      "J_Bip_R_Thumb2": "RightThumbProximal",
+      "J_Bip_R_Thumb3": "RightThumbDistal",
+      "J_Bip_L_UpperLeg": "LeftUpperLeg",
+      "J_Bip_L_LowerLeg": "LeftLowerLeg",
+      "J_Bip_L_Foot": "LeftFoot",
+      "J_Bip_L_ToeBase": "LeftToes",
+      "J_Bip_R_UpperLeg": "RightUpperLeg",
+      "J_Bip_R_LowerLeg": "RightLowerLeg",
+      "J_Bip_R_Foot": "RightFoot",
+      "J_Bip_R_ToeBase": "RightToes"
     },
     "sockets": [
       "Hand_R_Weapon",
@@ -163,378 +175,18 @@
       "Foot_L_VFX",
       "Chest_VFX",
       "Head_Top"
+    ],
+    "secondary_physics_bones": [
+      "HeadTail_L_01",
+      "HeadTail_L_02",
+      "HeadTail_R_01",
+      "HeadTail_R_02",
+      "Braid_01",
+      "Braid_02",
+      "Braid_03"
     ]
   },
-  "animations": [
-    {
-      "name": "A_TPose",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Crouch_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        48.0
-      ],
-      "duration_sec": 2.0
-    },
-    {
-      "name": "Crouch_Idle_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Dance_Loop",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Death01",
-      "frame_range": [
-        0.0,
-        57.0
-      ],
-      "duration_sec": 2.375
-    },
-    {
-      "name": "Driving_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Fixing_Kneeling",
-      "frame_range": [
-        0.0,
-        124.0
-      ],
-      "duration_sec": 5.1667
-    },
-    {
-      "name": "Hit_Chest",
-      "frame_range": [
-        0.0,
-        8.0
-      ],
-      "duration_sec": 0.3333
-    },
-    {
-      "name": "Hit_Head",
-      "frame_range": [
-        0.0,
-        10.0
-      ],
-      "duration_sec": 0.4167
-    },
-    {
-      "name": "Idle_Loop",
-      "frame_range": [
-        0.0,
-        60.0
-      ],
-      "duration_sec": 2.5
-    },
-    {
-      "name": "Idle_Talking_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Idle_Torch_Loop",
-      "frame_range": [
-        0.0,
-        30.0
-      ],
-      "duration_sec": 1.25
-    },
-    {
-      "name": "Interact",
-      "frame_range": [
-        0.0,
-        48.0
-      ],
-      "duration_sec": 2.0
-    },
-    {
-      "name": "Jog_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        22.0
-      ],
-      "duration_sec": 0.9167
-    },
-    {
-      "name": "Jump_Land",
-      "frame_range": [
-        0.0,
-        30.0
-      ],
-      "duration_sec": 1.25
-    },
-    {
-      "name": "Jump_Loop",
-      "frame_range": [
-        0.0,
-        60.0
-      ],
-      "duration_sec": 2.5
-    },
-    {
-      "name": "Jump_Start",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "PickUp_Table",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Pistol_Aim_Down",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Aim_Neutral",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Aim_Up",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Idle_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Pistol_Reload",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Pistol_Shoot",
-      "frame_range": [
-        0.0,
-        15.0
-      ],
-      "duration_sec": 0.625
-    },
-    {
-      "name": "Punch_Cross",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Punch_Enter",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Punch_Jab",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Push_Loop",
-      "frame_range": [
-        0.0,
-        64.0
-      ],
-      "duration_sec": 2.6667
-    },
-    {
-      "name": "Roll",
-      "frame_range": [
-        0.0,
-        35.0
-      ],
-      "duration_sec": 1.4583
-    },
-    {
-      "name": "Roll_RM",
-      "frame_range": [
-        0.0,
-        35.0
-      ],
-      "duration_sec": 1.4583
-    },
-    {
-      "name": "Sitting_Enter",
-      "frame_range": [
-        0.0,
-        31.0
-      ],
-      "duration_sec": 1.2917
-    },
-    {
-      "name": "Sitting_Exit",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Sitting_Idle_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Sitting_Talking_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Spell_Simple_Enter",
-      "frame_range": [
-        0.0,
-        12.0
-      ],
-      "duration_sec": 0.5
-    },
-    {
-      "name": "Spell_Simple_Exit",
-      "frame_range": [
-        0.0,
-        10.0
-      ],
-      "duration_sec": 0.4167
-    },
-    {
-      "name": "Spell_Simple_Idle_Loop",
-      "frame_range": [
-        0.0,
-        50.0
-      ],
-      "duration_sec": 2.0833
-    },
-    {
-      "name": "Spell_Simple_Shoot",
-      "frame_range": [
-        0.0,
-        12.0
-      ],
-      "duration_sec": 0.5
-    },
-    {
-      "name": "Sprint_Loop",
-      "frame_range": [
-        0.0,
-        16.0
-      ],
-      "duration_sec": 0.6667
-    },
-    {
-      "name": "Swim_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "Swim_Idle_Loop",
-      "frame_range": [
-        0.0,
-        80.0
-      ],
-      "duration_sec": 3.3333
-    },
-    {
-      "name": "Sword_Attack",
-      "frame_range": [
-        0.0,
-        36.0
-      ],
-      "duration_sec": 1.5
-    },
-    {
-      "name": "Sword_Attack_RM",
-      "frame_range": [
-        0.0,
-        36.0
-      ],
-      "duration_sec": 1.5
-    },
-    {
-      "name": "Sword_Idle",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Walk_Formal_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "Walk_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    }
-  ],
+  "animations": [],
   "art_audit": {
     "status": "AWAITING_ART_AUDIT",
     "has_forbidden_primitives": false,
@@ -543,12 +195,18 @@
       "side",
       "back",
       "face_closeup",
-      "in_game_pose"
+      "three_quarter"
     ]
   },
   "lore_signature": {
     "blindfold": true,
+    "blindfold_tails": 2,
     "braided_ponytail": true,
+    "shirtless_athletic_v_taper": true,
+    "ionian_dragon_tattoo": true,
+    "slim_fitted_waist_sash": true,
+    "hand_wraps_five_fingers_exposed": true,
+    "ankle_wraps_disjoint_zero_bridge": true,
     "weapon_kind": "unarmed"
   }
 }

@@ -3,41 +3,53 @@
   "roster_id": "shanks",
   "asset_role": "character",
   "source": {
-    "input_filename": "AnimationLibrary_Godot_Standard.gltf",
-    "input_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
-    "license": "CC0 1.0 Universal (Quaternius Universal Animation Library)",
-    "scale_factor_applied": 1.009573
+    "input_filename": "VRoid_V110_Male_v1.1.3.vrm",
+    "input_sha256": "7526838f4a45086a1d0abb23e9f38ad3f0103889f1efa70d2605ef25e7e6ef99",
+    "scale_factor_applied": 1.045425,
+    "yaw_deg_applied": 180.0
   },
   "runtime_glb": {
     "filename": "model.glb",
-    "file_size_bytes": 3483672,
-    "file_size_mb": 3.3223
+    "file_size_bytes": 7005824,
+    "file_size_mb": 6.6813
   },
-  "normalized_at_utc": "2026-12-04T02:17:25.452487+00:00",
+  "normalized_at_utc": "2026-12-04T05:21:01.891051+00:00",
   "blender_version": "5.3.0",
   "metrics": {
     "target_height_m": 1.86,
     "height_m": 1.86,
-    "ground_offset_y_m": -0.0,
+    "ground_offset_y_m": 0.0,
     "facing": "+Z",
-    "vertex_count": 14292,
-    "triangle_count": 13556,
-    "mesh_count": 7,
-    "material_count": 12,
+    "vertex_count": 24975,
+    "triangle_count": 39742,
+    "mesh_count": 8,
+    "material_count": 23,
     "material_names": [
-      "Gryphon_GripCloth",
-      "Gryphon_GoldMetal",
-      "Gryphon_BladeMetal",
-      "Shanks_CloakCloth",
-      "Shanks_FaceSkin",
-      "Shanks_BodySkin",
-      "Shanks_ShirtCloth",
-      "Shanks_TrousersCloth",
-      "Shanks_SandalsCloth",
-      "Shanks_CrimsonSashCloth",
-      "Shanks_CrimsonHair",
-      "Shanks_CloakLiningCloth"
+      "Shanks_Body_00_SKIN",
+      "Shanks_Bottoms",
+      "Shanks_Shoes",
+      "Shanks_Tops",
+      "Shanks_HairBack",
+      "Shanks_FaceMouth",
+      "Shanks_EyeIris",
+      "Shanks_EyeHighlight",
+      "Shanks_Face_00_SKIN",
+      "Shanks_EyeWhite",
+      "Shanks_FaceBrow",
+      "Shanks_FaceEyelash",
+      "Shanks_FaceEyeline",
+      "Gryphon_Blade",
+      "Gryphon_Gold",
+      "Gryphon_GripWrap",
+      "Gryphon_ScabbardCloth",
+      "Shanks_Hair",
+      "Shanks_Sash",
+      "Shanks_Tops_Lapel",
+      "Yonko_Cloak",
+      "Yonko_Cloak_Lining",
+      "Yonko_Cloak_Gold"
     ],
+    "shape_key_count": 123,
     "has_uv": true,
     "max_influences_per_vertex": 4,
     "has_negative_scale": false
@@ -45,12 +57,13 @@
   "skeleton": {
     "profile": "SkeletonProfileHumanoid",
     "armature_name": "GeneralSkeleton",
-    "total_bones": 60,
-    "humanoid_bones_mapped": 53,
+    "total_bones": 122,
+    "humanoid_bones_mapped": 55,
     "humanoid_bones": [
       "Chest",
       "Head",
       "Hips",
+      "LeftEye",
       "LeftFoot",
       "LeftHand",
       "LeftIndexDistal",
@@ -75,6 +88,7 @@
       "LeftUpperArm",
       "LeftUpperLeg",
       "Neck",
+      "RightEye",
       "RightFoot",
       "RightHand",
       "RightIndexDistal",
@@ -104,440 +118,167 @@
     ],
     "five_finger_rig": true,
     "bone_rename_map": {
-      "root": "Root",
-      "DEF-hips": "Hips",
-      "DEF-spine.001": "Spine",
-      "DEF-thigh.L": "LeftUpperLeg",
-      "DEF-thigh.R": "RightUpperLeg",
-      "DEF-spine.002": "Chest",
-      "DEF-shin.L": "LeftLowerLeg",
-      "DEF-shin.R": "RightLowerLeg",
-      "DEF-spine.003": "UpperChest",
-      "DEF-foot.L": "LeftFoot",
-      "DEF-foot.R": "RightFoot",
-      "DEF-neck": "Neck",
-      "DEF-shoulder.L": "LeftShoulder",
-      "DEF-shoulder.R": "RightShoulder",
-      "DEF-toe.L": "LeftToes",
-      "DEF-toe.R": "RightToes",
-      "DEF-head": "Head",
-      "DEF-upper_arm.L": "LeftUpperArm",
-      "DEF-upper_arm.R": "RightUpperArm",
-      "DEF-forearm.L": "LeftLowerArm",
-      "DEF-forearm.R": "RightLowerArm",
-      "DEF-hand.L": "LeftHand",
-      "DEF-hand.R": "RightHand",
-      "DEF-f_index.01.L": "LeftIndexProximal",
-      "DEF-f_middle.01.L": "LeftMiddleProximal",
-      "DEF-f_pinky.01.L": "LeftLittleProximal",
-      "DEF-f_ring.01.L": "LeftRingProximal",
-      "DEF-thumb.01.L": "LeftThumbMetacarpal",
-      "DEF-f_index.01.R": "RightIndexProximal",
-      "DEF-f_middle.01.R": "RightMiddleProximal",
-      "DEF-f_pinky.01.R": "RightLittleProximal",
-      "DEF-f_ring.01.R": "RightRingProximal",
-      "DEF-thumb.01.R": "RightThumbMetacarpal",
-      "DEF-f_index.02.L": "LeftIndexIntermediate",
-      "DEF-f_middle.02.L": "LeftMiddleIntermediate",
-      "DEF-f_pinky.02.L": "LeftLittleIntermediate",
-      "DEF-f_ring.02.L": "LeftRingIntermediate",
-      "DEF-thumb.02.L": "LeftThumbProximal",
-      "DEF-f_index.02.R": "RightIndexIntermediate",
-      "DEF-f_middle.02.R": "RightMiddleIntermediate",
-      "DEF-f_pinky.02.R": "RightLittleIntermediate",
-      "DEF-f_ring.02.R": "RightRingIntermediate",
-      "DEF-thumb.02.R": "RightThumbProximal",
-      "DEF-f_index.03.L": "LeftIndexDistal",
-      "DEF-f_middle.03.L": "LeftMiddleDistal",
-      "DEF-f_pinky.03.L": "LeftLittleDistal",
-      "DEF-f_ring.03.L": "LeftRingDistal",
-      "DEF-thumb.03.L": "LeftThumbDistal",
-      "DEF-f_index.03.R": "RightIndexDistal",
-      "DEF-f_middle.03.R": "RightMiddleDistal",
-      "DEF-f_pinky.03.R": "RightLittleDistal",
-      "DEF-f_ring.03.R": "RightRingDistal",
-      "DEF-thumb.03.R": "RightThumbDistal"
+      "J_Bip_C_Hips": "Hips",
+      "J_Bip_C_Spine": "Spine",
+      "J_Bip_C_Chest": "Chest",
+      "J_Bip_C_UpperChest": "UpperChest",
+      "J_Bip_C_Neck": "Neck",
+      "J_Bip_C_Head": "Head",
+      "J_Adj_L_FaceEye": "LeftEye",
+      "J_Adj_R_FaceEye": "RightEye",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJoint": "HairJoint_00",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.001": "HairJoint_01",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.002": "HairJoint_02",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.003": "HairJoint_03",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.004": "HairJoint_04",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.005": "HairJoint_05",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.006": "HairJoint_06",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.007": "HairJoint_07",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.008": "HairJoint_08",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.009": "HairJoint_09",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.010": "HairJoint_10",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.011": "HairJoint_11",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.012": "HairJoint_12",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.013": "HairJoint_13",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.014": "HairJoint_14",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.015": "HairJoint_15",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.016": "HairJoint_16",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.017": "HairJoint_17",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.018": "HairJoint_18",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.019": "HairJoint_19",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.020": "HairJoint_20",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.021": "HairJoint_21",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.022": "HairJoint_22",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.023": "HairJoint_23",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.024": "HairJoint_24",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.025": "HairJoint_25",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.026": "HairJoint_26",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.027": "HairJoint_27",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.028": "HairJoint_28",
+      "00bc98e6f978815227007109537446317ab7edb3.transferable_HairJ.029": "HairJoint_29",
+      "J_Bip_L_Shoulder": "LeftShoulder",
+      "J_Bip_L_UpperArm": "LeftUpperArm",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec_L_T": "J_Sec_L_T",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.001": "J_Sec_001",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.002": "J_Sec_002",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.003": "J_Sec_003",
+      "J_Bip_L_LowerArm": "LeftLowerArm",
+      "J_Bip_L_Hand": "LeftHand",
+      "J_Bip_L_Index1": "LeftIndexProximal",
+      "J_Bip_L_Index2": "LeftIndexIntermediate",
+      "J_Bip_L_Index3": "LeftIndexDistal",
+      "J_Bip_L_Little1": "LeftLittleProximal",
+      "J_Bip_L_Little2": "LeftLittleIntermediate",
+      "J_Bip_L_Little3": "LeftLittleDistal",
+      "J_Bip_L_Middle1": "LeftMiddleProximal",
+      "J_Bip_L_Middle2": "LeftMiddleIntermediate",
+      "J_Bip_L_Middle3": "LeftMiddleDistal",
+      "J_Bip_L_Ring1": "LeftRingProximal",
+      "J_Bip_L_Ring2": "LeftRingIntermediate",
+      "J_Bip_L_Ring3": "LeftRingDistal",
+      "J_Bip_L_Thumb1": "LeftThumbMetacarpal",
+      "J_Bip_L_Thumb2": "LeftThumbProximal",
+      "J_Bip_L_Thumb3": "LeftThumbDistal",
+      "J_Bip_R_Shoulder": "RightShoulder",
+      "J_Bip_R_UpperArm": "RightUpperArm",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec_R_T": "J_Sec_R_T",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.004": "J_Sec_004",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.005": "J_Sec_005",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.006": "J_Sec_006",
+      "J_Bip_R_LowerArm": "RightLowerArm",
+      "J_Bip_R_Hand": "RightHand",
+      "J_Bip_R_Index1": "RightIndexProximal",
+      "J_Bip_R_Index2": "RightIndexIntermediate",
+      "J_Bip_R_Index3": "RightIndexDistal",
+      "J_Bip_R_Little1": "RightLittleProximal",
+      "J_Bip_R_Little2": "RightLittleIntermediate",
+      "J_Bip_R_Little3": "RightLittleDistal",
+      "J_Bip_R_Middle1": "RightMiddleProximal",
+      "J_Bip_R_Middle2": "RightMiddleIntermediate",
+      "J_Bip_R_Middle3": "RightMiddleDistal",
+      "J_Bip_R_Ring1": "RightRingProximal",
+      "J_Bip_R_Ring2": "RightRingIntermediate",
+      "J_Bip_R_Ring3": "RightRingDistal",
+      "J_Bip_R_Thumb1": "RightThumbMetacarpal",
+      "J_Bip_R_Thumb2": "RightThumbProximal",
+      "J_Bip_R_Thumb3": "RightThumbDistal",
+      "J_Bip_L_UpperLeg": "LeftUpperLeg",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.007": "J_Sec_007",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.008": "J_Sec_008",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.009": "J_Sec_009",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.010": "J_Sec_010",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.011": "J_Sec_011",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.012": "J_Sec_012",
+      "J_Bip_L_LowerLeg": "LeftLowerLeg",
+      "J_Bip_L_Foot": "LeftFoot",
+      "J_Bip_L_ToeBase": "LeftToes",
+      "J_Bip_R_UpperLeg": "RightUpperLeg",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.013": "J_Sec_013",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.014": "J_Sec_014",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.015": "J_Sec_015",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.016": "J_Sec_016",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.017": "J_Sec_017",
+      "57404e3635e204cb8b191063dc96b26f7308f3b4.transferable_J_Sec.018": "J_Sec_018",
+      "J_Bip_R_LowerLeg": "RightLowerLeg",
+      "J_Bip_R_Foot": "RightFoot",
+      "J_Bip_R_ToeBase": "RightToes"
     },
     "sockets": [
       "Hand_R_Weapon",
-      "Hand_L_Weapon",
       "Back_Weapon",
       "Foot_R_VFX",
       "Foot_L_VFX",
       "Chest_VFX",
       "Head_Top"
+    ],
+    "secondary_physics_bones": [
+      "Cloak_Back_01",
+      "Cloak_Back_02",
+      "Cloak_Back_03",
+      "Cloak_L_01",
+      "Cloak_L_02",
+      "Cloak_R_01",
+      "Cloak_R_02"
+    ],
+    "cloak_spring_bone_details": [
+      {
+        "bone": "Cloak_Back_01",
+        "parent": "UpperChest",
+        "weighted_cloak_vertices": 1408
+      },
+      {
+        "bone": "Cloak_Back_02",
+        "parent": "Cloak_Back_01",
+        "weighted_cloak_vertices": 1347
+      },
+      {
+        "bone": "Cloak_Back_03",
+        "parent": "Cloak_Back_02",
+        "weighted_cloak_vertices": 768
+      },
+      {
+        "bone": "Cloak_L_01",
+        "parent": "UpperChest",
+        "weighted_cloak_vertices": 1149
+      },
+      {
+        "bone": "Cloak_L_02",
+        "parent": "Cloak_L_01",
+        "weighted_cloak_vertices": 780
+      },
+      {
+        "bone": "Cloak_R_01",
+        "parent": "UpperChest",
+        "weighted_cloak_vertices": 592
+      },
+      {
+        "bone": "Cloak_R_02",
+        "parent": "Cloak_R_01",
+        "weighted_cloak_vertices": 427
+      }
     ]
   },
-  "animations": [
-    {
-      "name": "A_TPose",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Crouch_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        48.0
-      ],
-      "duration_sec": 2.0
-    },
-    {
-      "name": "Crouch_Idle_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Dance_Loop",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Death01",
-      "frame_range": [
-        0.0,
-        57.0
-      ],
-      "duration_sec": 2.375
-    },
-    {
-      "name": "Driving_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Fixing_Kneeling",
-      "frame_range": [
-        0.0,
-        124.0
-      ],
-      "duration_sec": 5.1667
-    },
-    {
-      "name": "Hit_Chest",
-      "frame_range": [
-        0.0,
-        8.0
-      ],
-      "duration_sec": 0.3333
-    },
-    {
-      "name": "Hit_Head",
-      "frame_range": [
-        0.0,
-        10.0
-      ],
-      "duration_sec": 0.4167
-    },
-    {
-      "name": "Idle_Loop",
-      "frame_range": [
-        0.0,
-        60.0
-      ],
-      "duration_sec": 2.5
-    },
-    {
-      "name": "Idle_Talking_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Idle_Torch_Loop",
-      "frame_range": [
-        0.0,
-        30.0
-      ],
-      "duration_sec": 1.25
-    },
-    {
-      "name": "Interact",
-      "frame_range": [
-        0.0,
-        48.0
-      ],
-      "duration_sec": 2.0
-    },
-    {
-      "name": "Jog_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        22.0
-      ],
-      "duration_sec": 0.9167
-    },
-    {
-      "name": "Jump_Land",
-      "frame_range": [
-        0.0,
-        30.0
-      ],
-      "duration_sec": 1.25
-    },
-    {
-      "name": "Jump_Loop",
-      "frame_range": [
-        0.0,
-        60.0
-      ],
-      "duration_sec": 2.5
-    },
-    {
-      "name": "Jump_Start",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "PickUp_Table",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Pistol_Aim_Down",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Aim_Neutral",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Aim_Up",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Idle_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Pistol_Reload",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Pistol_Shoot",
-      "frame_range": [
-        0.0,
-        15.0
-      ],
-      "duration_sec": 0.625
-    },
-    {
-      "name": "Punch_Cross",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Punch_Enter",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Punch_Jab",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Push_Loop",
-      "frame_range": [
-        0.0,
-        64.0
-      ],
-      "duration_sec": 2.6667
-    },
-    {
-      "name": "Roll",
-      "frame_range": [
-        0.0,
-        35.0
-      ],
-      "duration_sec": 1.4583
-    },
-    {
-      "name": "Roll_RM",
-      "frame_range": [
-        0.0,
-        35.0
-      ],
-      "duration_sec": 1.4583
-    },
-    {
-      "name": "Sitting_Enter",
-      "frame_range": [
-        0.0,
-        31.0
-      ],
-      "duration_sec": 1.2917
-    },
-    {
-      "name": "Sitting_Exit",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Sitting_Idle_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Sitting_Talking_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Spell_Simple_Enter",
-      "frame_range": [
-        0.0,
-        12.0
-      ],
-      "duration_sec": 0.5
-    },
-    {
-      "name": "Spell_Simple_Exit",
-      "frame_range": [
-        0.0,
-        10.0
-      ],
-      "duration_sec": 0.4167
-    },
-    {
-      "name": "Spell_Simple_Idle_Loop",
-      "frame_range": [
-        0.0,
-        50.0
-      ],
-      "duration_sec": 2.0833
-    },
-    {
-      "name": "Spell_Simple_Shoot",
-      "frame_range": [
-        0.0,
-        12.0
-      ],
-      "duration_sec": 0.5
-    },
-    {
-      "name": "Sprint_Loop",
-      "frame_range": [
-        0.0,
-        16.0
-      ],
-      "duration_sec": 0.6667
-    },
-    {
-      "name": "Swim_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "Swim_Idle_Loop",
-      "frame_range": [
-        0.0,
-        80.0
-      ],
-      "duration_sec": 3.3333
-    },
-    {
-      "name": "Sword_Attack",
-      "frame_range": [
-        0.0,
-        36.0
-      ],
-      "duration_sec": 1.5
-    },
-    {
-      "name": "Sword_Attack_RM",
-      "frame_range": [
-        0.0,
-        36.0
-      ],
-      "duration_sec": 1.5
-    },
-    {
-      "name": "Sword_Idle",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Walk_Formal_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "Walk_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    }
-  ],
+  "animations": [],
   "art_audit": {
     "status": "AWAITING_ART_AUDIT",
     "has_forbidden_primitives": false,
@@ -546,16 +287,81 @@
       "side",
       "back",
       "face_closeup",
-      "in_game_pose"
+      "three_quarter"
     ]
   },
   "disabled_sockets": [
     "Hand_L_Weapon"
   ],
+  "spring_bones": {
+    "cloak_chains": [
+      [
+        "Cloak_Back_01",
+        "Cloak_Back_02",
+        "Cloak_Back_03"
+      ],
+      [
+        "Cloak_L_01",
+        "Cloak_L_02"
+      ],
+      [
+        "Cloak_R_01",
+        "Cloak_R_02"
+      ]
+    ],
+    "cloak_bones": [
+      {
+        "bone": "Cloak_Back_01",
+        "parent": "UpperChest",
+        "weighted_cloak_vertices": 1408
+      },
+      {
+        "bone": "Cloak_Back_02",
+        "parent": "Cloak_Back_01",
+        "weighted_cloak_vertices": 1347
+      },
+      {
+        "bone": "Cloak_Back_03",
+        "parent": "Cloak_Back_02",
+        "weighted_cloak_vertices": 768
+      },
+      {
+        "bone": "Cloak_L_01",
+        "parent": "UpperChest",
+        "weighted_cloak_vertices": 1149
+      },
+      {
+        "bone": "Cloak_L_02",
+        "parent": "Cloak_L_01",
+        "weighted_cloak_vertices": 780
+      },
+      {
+        "bone": "Cloak_R_01",
+        "parent": "UpperChest",
+        "weighted_cloak_vertices": 592
+      },
+      {
+        "bone": "Cloak_R_02",
+        "parent": "Cloak_R_01",
+        "weighted_cloak_vertices": 427
+      }
+    ]
+  },
   "lore_signature": {
     "one_armed_left_amputated": true,
     "left_forearm_and_hand_vertices": 0,
+    "empty_left_sleeve_gravity_draped": true,
+    "adult_parted_crimson_hair_and_stubble": true,
     "obsidian_yonko_cloak": true,
+    "cloak_spring_bones": [
+      "Cloak_Back_01",
+      "Cloak_Back_02",
+      "Cloak_Back_03",
+      "Cloak_L_01",
+      "Cloak_L_02",
+      "Cloak_R_01",
+      "Cloak_R_02"
+    ],
     "weapon_name": "Gryphon",
     "weapon_socket": "Hand_R_Weapon",
     "hand_l_weapon_enabled": false

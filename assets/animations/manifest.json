@@ -3,93 +3,101 @@
   "roster_id": "shared_humanoid_combat",
   "asset_role": "shared_animation_library",
   "source": {
-    "input_filename": "AnimationLibrary_Godot_Standard.gltf",
-    "input_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
-    "scale_factor_applied": 0.962423,
-    "yaw_deg_applied": -0.0
+    "target_skeleton_vrm": "VRoid_V110_Male_v1.1.3.vrm",
+    "target_skeleton_sha256": "7526838f4a45086a1d0abb23e9f38ad3f0103889f1efa70d2605ef25e7e6ef99",
+    "mocap_sources": [
+      "Bandai Namco Research Motion Dataset",
+      "CMU Graphics Lab Mocap",
+      "Quaternius UAL1 CC0"
+    ],
+    "retarget_method": "world_space_quaternion_delta_in_place"
   },
   "runtime_glb": {
     "filename": "shared_humanoid_combat.glb",
-    "file_size_bytes": 2665724,
-    "file_size_mb": 2.5422
+    "file_size_bytes": 2531228,
+    "file_size_mb": 2.414
   },
-  "normalized_at_utc": "2026-12-04T02:16:56.774667+00:00",
+  "normalized_at_utc": "2026-12-04T03:40:58.550288+00:00",
   "blender_version": "5.3.0",
   "metrics": {
-    "target_height_m": 1.76,
-    "height_m": 0.0,
+    "target_height_m": 1.7792,
+    "hips_rest_z_m": 1.0126,
     "ground_offset_y_m": 0.0,
     "facing": "+Z",
-    "vertex_count": 0,
-    "triangle_count": 0,
-    "mesh_count": 0,
-    "material_count": 0,
-    "material_names": [],
-    "has_uv": false,
-    "max_influences_per_vertex": 4,
-    "has_negative_scale": false
+    "fps": 30,
+    "clip_count": 44,
+    "qa": {
+      "worst_foot_min_z_m": -0.0103,
+      "combat_elbow_range_deg": [
+        13.37,
+        142.81
+      ],
+      "combat_max_shoulder_raise_deg": 102.13,
+      "violation_count": 0,
+      "violations": []
+    }
   },
   "skeleton": {
     "profile": "SkeletonProfileHumanoid",
-    "armature_name": null,
-    "total_bones": 0,
-    "humanoid_bones": [],
-    "five_finger_rig": false,
-    "bone_rename_map": {
-      "root": "Root",
-      "DEF-hips": "Hips",
-      "DEF-spine.001": "Spine",
-      "DEF-thigh.L": "LeftUpperLeg",
-      "DEF-thigh.R": "RightUpperLeg",
-      "DEF-spine.002": "Chest",
-      "DEF-shin.L": "LeftLowerLeg",
-      "DEF-shin.R": "RightLowerLeg",
-      "DEF-spine.003": "UpperChest",
-      "DEF-foot.L": "LeftFoot",
-      "DEF-foot.R": "RightFoot",
-      "DEF-neck": "Neck",
-      "DEF-shoulder.L": "LeftShoulder",
-      "DEF-shoulder.R": "RightShoulder",
-      "DEF-toe.L": "LeftToes",
-      "DEF-toe.R": "RightToes",
-      "DEF-head": "Head",
-      "DEF-upper_arm.L": "LeftUpperArm",
-      "DEF-upper_arm.R": "RightUpperArm",
-      "DEF-forearm.L": "LeftLowerArm",
-      "DEF-forearm.R": "RightLowerArm",
-      "DEF-hand.L": "LeftHand",
-      "DEF-hand.R": "RightHand",
-      "DEF-f_index.01.L": "LeftIndexProximal",
-      "DEF-f_middle.01.L": "LeftMiddleProximal",
-      "DEF-f_pinky.01.L": "LeftLittleProximal",
-      "DEF-f_ring.01.L": "LeftRingProximal",
-      "DEF-thumb.01.L": "LeftThumbMetacarpal",
-      "DEF-f_index.01.R": "RightIndexProximal",
-      "DEF-f_middle.01.R": "RightMiddleProximal",
-      "DEF-f_pinky.01.R": "RightLittleProximal",
-      "DEF-f_ring.01.R": "RightRingProximal",
-      "DEF-thumb.01.R": "RightThumbMetacarpal",
-      "DEF-f_index.02.L": "LeftIndexIntermediate",
-      "DEF-f_middle.02.L": "LeftMiddleIntermediate",
-      "DEF-f_pinky.02.L": "LeftLittleIntermediate",
-      "DEF-f_ring.02.L": "LeftRingIntermediate",
-      "DEF-thumb.02.L": "LeftThumbProximal",
-      "DEF-f_index.02.R": "RightIndexIntermediate",
-      "DEF-f_middle.02.R": "RightMiddleIntermediate",
-      "DEF-f_pinky.02.R": "RightLittleIntermediate",
-      "DEF-f_ring.02.R": "RightRingIntermediate",
-      "DEF-thumb.02.R": "RightThumbProximal",
-      "DEF-f_index.03.L": "LeftIndexDistal",
-      "DEF-f_middle.03.L": "LeftMiddleDistal",
-      "DEF-f_pinky.03.L": "LeftLittleDistal",
-      "DEF-f_ring.03.L": "LeftRingDistal",
-      "DEF-thumb.03.L": "LeftThumbDistal",
-      "DEF-f_index.03.R": "RightIndexDistal",
-      "DEF-f_middle.03.R": "RightMiddleDistal",
-      "DEF-f_pinky.03.R": "RightLittleDistal",
-      "DEF-f_ring.03.R": "RightRingDistal",
-      "DEF-thumb.03.R": "RightThumbDistal"
-    },
+    "armature_name": "GeneralSkeleton",
+    "total_bones": 60,
+    "humanoid_bones_mapped": 53,
+    "humanoid_bones": [
+      "Chest",
+      "Head",
+      "Hips",
+      "LeftFoot",
+      "LeftHand",
+      "LeftIndexDistal",
+      "LeftIndexIntermediate",
+      "LeftIndexProximal",
+      "LeftLittleDistal",
+      "LeftLittleIntermediate",
+      "LeftLittleProximal",
+      "LeftLowerArm",
+      "LeftLowerLeg",
+      "LeftMiddleDistal",
+      "LeftMiddleIntermediate",
+      "LeftMiddleProximal",
+      "LeftRingDistal",
+      "LeftRingIntermediate",
+      "LeftRingProximal",
+      "LeftShoulder",
+      "LeftThumbDistal",
+      "LeftThumbMetacarpal",
+      "LeftThumbProximal",
+      "LeftToes",
+      "LeftUpperArm",
+      "LeftUpperLeg",
+      "Neck",
+      "RightFoot",
+      "RightHand",
+      "RightIndexDistal",
+      "RightIndexIntermediate",
+      "RightIndexProximal",
+      "RightLittleDistal",
+      "RightLittleIntermediate",
+      "RightLittleProximal",
+      "RightLowerArm",
+      "RightLowerLeg",
+      "RightMiddleDistal",
+      "RightMiddleIntermediate",
+      "RightMiddleProximal",
+      "RightRingDistal",
+      "RightRingIntermediate",
+      "RightRingProximal",
+      "RightShoulder",
+      "RightThumbDistal",
+      "RightThumbMetacarpal",
+      "RightThumbProximal",
+      "RightToes",
+      "RightUpperArm",
+      "RightUpperLeg",
+      "Root",
+      "Spine",
+      "UpperChest"
+    ],
+    "five_finger_rig": true,
     "sockets": [
       "Hand_R_Weapon",
       "Hand_L_Weapon",
@@ -102,66 +110,266 @@
   },
   "animations": [
     {
-      "name": "A_TPose",
+      "name": "Combat_Slash_Light",
       "frame_range": [
         0.0,
-        4.0
+        41.0
       ],
-      "duration_sec": 0.1667
+      "duration_sec": 1.3667
     },
     {
-      "name": "Crouch_Fwd_Loop",
+      "name": "Combat_Slash_Heavy",
       "frame_range": [
         0.0,
-        48.0
-      ],
-      "duration_sec": 2.0
-    },
-    {
-      "name": "Crouch_Idle_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Dance_Loop",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
-    },
-    {
-      "name": "Death01",
-      "frame_range": [
-        0.0,
-        57.0
-      ],
-      "duration_sec": 2.375
-    },
-    {
-      "name": "Driving_Loop",
-      "frame_range": [
-        0.0,
-        40.0
+        50.0
       ],
       "duration_sec": 1.6667
     },
     {
-      "name": "Fixing_Kneeling",
+      "name": "Combat_Slash_Kamusari",
       "frame_range": [
         0.0,
-        124.0
+        50.0
       ],
-      "duration_sec": 5.1667
+      "duration_sec": 1.6667
+    },
+    {
+      "name": "Combat_Slash_Rush",
+      "frame_range": [
+        0.0,
+        52.0
+      ],
+      "duration_sec": 1.7333
+    },
+    {
+      "name": "Combat_Kick_Roundhouse",
+      "frame_range": [
+        0.0,
+        44.0
+      ],
+      "duration_sec": 1.4667
+    },
+    {
+      "name": "Combat_Kick_High",
+      "frame_range": [
+        0.0,
+        43.0
+      ],
+      "duration_sec": 1.4333
+    },
+    {
+      "name": "Combat_Punch_Jab",
+      "frame_range": [
+        0.0,
+        28.0
+      ],
+      "duration_sec": 0.9333
+    },
+    {
+      "name": "Combat_Punch_Cross",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "duration_sec": 1.2
+    },
+    {
+      "name": "Locomotion_Walk_Proud",
+      "frame_range": [
+        0.0,
+        45.0
+      ],
+      "duration_sec": 1.5
+    },
+    {
+      "name": "Locomotion_Dash_Combat",
+      "frame_range": [
+        0.0,
+        29.0
+      ],
+      "duration_sec": 0.9667
+    },
+    {
+      "name": "Locomotion_Run_Angry",
+      "frame_range": [
+        0.0,
+        27.0
+      ],
+      "duration_sec": 0.9
+    },
+    {
+      "name": "Combat_Kick_Flying",
+      "frame_range": [
+        0.0,
+        37.0
+      ],
+      "duration_sec": 1.2333
+    },
+    {
+      "name": "Combat_Kick_Spin360",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "duration_sec": 1.2
+    },
+    {
+      "name": "Combat_Sword_Riposte",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "duration_sec": 1.2
+    },
+    {
+      "name": "Combat_Idle_Monk",
+      "frame_range": [
+        0.0,
+        59.0
+      ],
+      "duration_sec": 1.9667
+    },
+    {
+      "name": "Combat_Idle_Yonko",
+      "frame_range": [
+        0.0,
+        59.0
+      ],
+      "duration_sec": 1.9667
+    },
+    {
+      "name": "Combat_Guard_Monk",
+      "frame_range": [
+        0.0,
+        39.0
+      ],
+      "duration_sec": 1.3
+    },
+    {
+      "name": "Combat_Guard_Yonko",
+      "frame_range": [
+        0.0,
+        39.0
+      ],
+      "duration_sec": 1.3
+    },
+    {
+      "name": "Combat_Haki_Glare",
+      "frame_range": [
+        0.0,
+        44.0
+      ],
+      "duration_sec": 1.4667
+    },
+    {
+      "name": "Combat_Ground_Slam",
+      "frame_range": [
+        0.0,
+        41.0
+      ],
+      "duration_sec": 1.3667
+    },
+    {
+      "name": "Idle",
+      "frame_range": [
+        0.0,
+        75.0
+      ],
+      "duration_sec": 2.5
+    },
+    {
+      "name": "Sword_Idle",
+      "frame_range": [
+        0.0,
+        50.0
+      ],
+      "duration_sec": 1.6667
+    },
+    {
+      "name": "Spell_Simple_Idle",
+      "frame_range": [
+        0.0,
+        62.0
+      ],
+      "duration_sec": 2.0667
+    },
+    {
+      "name": "Idle_Talking",
+      "frame_range": [
+        0.0,
+        88.0
+      ],
+      "duration_sec": 2.9333
+    },
+    {
+      "name": "Walk",
+      "frame_range": [
+        0.0,
+        40.0
+      ],
+      "duration_sec": 1.3333
+    },
+    {
+      "name": "Walk_Formal",
+      "frame_range": [
+        0.0,
+        40.0
+      ],
+      "duration_sec": 1.3333
+    },
+    {
+      "name": "Jog_Fwd",
+      "frame_range": [
+        0.0,
+        28.0
+      ],
+      "duration_sec": 0.9333
+    },
+    {
+      "name": "Sprint",
+      "frame_range": [
+        0.0,
+        20.0
+      ],
+      "duration_sec": 0.6667
+    },
+    {
+      "name": "Jump_Start",
+      "frame_range": [
+        0.0,
+        40.0
+      ],
+      "duration_sec": 1.3333
+    },
+    {
+      "name": "Jump",
+      "frame_range": [
+        0.0,
+        75.0
+      ],
+      "duration_sec": 2.5
+    },
+    {
+      "name": "Jump_Land",
+      "frame_range": [
+        0.0,
+        38.0
+      ],
+      "duration_sec": 1.2667
+    },
+    {
+      "name": "Roll",
+      "frame_range": [
+        0.0,
+        44.0
+      ],
+      "duration_sec": 1.4667
     },
     {
       "name": "Hit_Chest",
       "frame_range": [
         0.0,
-        8.0
+        10.0
       ],
       "duration_sec": 0.3333
     },
@@ -169,143 +377,39 @@
       "name": "Hit_Head",
       "frame_range": [
         0.0,
-        10.0
+        12.0
       ],
-      "duration_sec": 0.4167
+      "duration_sec": 0.4
     },
     {
-      "name": "Idle_Loop",
+      "name": "Fixing_Kneeling",
       "frame_range": [
         0.0,
-        60.0
+        77.0
       ],
-      "duration_sec": 2.5
+      "duration_sec": 2.5667
     },
     {
-      "name": "Idle_Talking_Loop",
+      "name": "Death01",
       "frame_range": [
         0.0,
-        70.0
+        71.0
       ],
-      "duration_sec": 2.9167
+      "duration_sec": 2.3667
     },
     {
-      "name": "Idle_Torch_Loop",
+      "name": "Crouch_Idle",
       "frame_range": [
         0.0,
-        30.0
+        88.0
       ],
-      "duration_sec": 1.25
-    },
-    {
-      "name": "Interact",
-      "frame_range": [
-        0.0,
-        48.0
-      ],
-      "duration_sec": 2.0
-    },
-    {
-      "name": "Jog_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        22.0
-      ],
-      "duration_sec": 0.9167
-    },
-    {
-      "name": "Jump_Land",
-      "frame_range": [
-        0.0,
-        30.0
-      ],
-      "duration_sec": 1.25
-    },
-    {
-      "name": "Jump_Loop",
-      "frame_range": [
-        0.0,
-        60.0
-      ],
-      "duration_sec": 2.5
-    },
-    {
-      "name": "Jump_Start",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "PickUp_Table",
-      "frame_range": [
-        0.0,
-        20.0
-      ],
-      "duration_sec": 0.8333
-    },
-    {
-      "name": "Pistol_Aim_Down",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Aim_Neutral",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Aim_Up",
-      "frame_range": [
-        0.0,
-        4.0
-      ],
-      "duration_sec": 0.1667
-    },
-    {
-      "name": "Pistol_Idle_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Pistol_Reload",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Pistol_Shoot",
-      "frame_range": [
-        0.0,
-        15.0
-      ],
-      "duration_sec": 0.625
-    },
-    {
-      "name": "Punch_Cross",
-      "frame_range": [
-        0.0,
-        24.0
-      ],
-      "duration_sec": 1.0
+      "duration_sec": 2.9333
     },
     {
       "name": "Punch_Enter",
       "frame_range": [
         0.0,
-        20.0
+        25.0
       ],
       "duration_sec": 0.8333
     },
@@ -313,172 +417,61 @@
       "name": "Punch_Jab",
       "frame_range": [
         0.0,
-        20.0
+        25.0
       ],
       "duration_sec": 0.8333
     },
     {
-      "name": "Push_Loop",
+      "name": "Punch_Cross",
       "frame_range": [
         0.0,
-        64.0
-      ],
-      "duration_sec": 2.6667
-    },
-    {
-      "name": "Roll",
-      "frame_range": [
-        0.0,
-        35.0
-      ],
-      "duration_sec": 1.4583
-    },
-    {
-      "name": "Roll_RM",
-      "frame_range": [
-        0.0,
-        35.0
-      ],
-      "duration_sec": 1.4583
-    },
-    {
-      "name": "Sitting_Enter",
-      "frame_range": [
-        0.0,
-        31.0
-      ],
-      "duration_sec": 1.2917
-    },
-    {
-      "name": "Sitting_Exit",
-      "frame_range": [
-        0.0,
-        24.0
+        30.0
       ],
       "duration_sec": 1.0
-    },
-    {
-      "name": "Sitting_Idle_Loop",
-      "frame_range": [
-        0.0,
-        40.0
-      ],
-      "duration_sec": 1.6667
-    },
-    {
-      "name": "Sitting_Talking_Loop",
-      "frame_range": [
-        0.0,
-        70.0
-      ],
-      "duration_sec": 2.9167
-    },
-    {
-      "name": "Spell_Simple_Enter",
-      "frame_range": [
-        0.0,
-        12.0
-      ],
-      "duration_sec": 0.5
-    },
-    {
-      "name": "Spell_Simple_Exit",
-      "frame_range": [
-        0.0,
-        10.0
-      ],
-      "duration_sec": 0.4167
-    },
-    {
-      "name": "Spell_Simple_Idle_Loop",
-      "frame_range": [
-        0.0,
-        50.0
-      ],
-      "duration_sec": 2.0833
-    },
-    {
-      "name": "Spell_Simple_Shoot",
-      "frame_range": [
-        0.0,
-        12.0
-      ],
-      "duration_sec": 0.5
-    },
-    {
-      "name": "Sprint_Loop",
-      "frame_range": [
-        0.0,
-        16.0
-      ],
-      "duration_sec": 0.6667
-    },
-    {
-      "name": "Swim_Fwd_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "Swim_Idle_Loop",
-      "frame_range": [
-        0.0,
-        80.0
-      ],
-      "duration_sec": 3.3333
     },
     {
       "name": "Sword_Attack",
       "frame_range": [
         0.0,
-        36.0
+        45.0
       ],
       "duration_sec": 1.5
     },
     {
-      "name": "Sword_Attack_RM",
+      "name": "Spell_Simple_Enter",
       "frame_range": [
         0.0,
-        36.0
+        15.0
       ],
-      "duration_sec": 1.5
+      "duration_sec": 0.5
     },
     {
-      "name": "Sword_Idle",
+      "name": "Spell_Simple_Shoot",
       "frame_range": [
         0.0,
-        40.0
+        15.0
       ],
-      "duration_sec": 1.6667
+      "duration_sec": 0.5
     },
     {
-      "name": "Walk_Formal_Loop",
+      "name": "Push",
       "frame_range": [
         0.0,
-        32.0
+        80.0
       ],
-      "duration_sec": 1.3333
-    },
-    {
-      "name": "Walk_Loop",
-      "frame_range": [
-        0.0,
-        32.0
-      ],
-      "duration_sec": 1.3333
+      "duration_sec": 2.6667
     }
   ],
   "art_audit": {
     "status": "AWAITING_ART_AUDIT",
     "has_forbidden_primitives": false,
-    "required_angles": [
-      "front",
-      "side",
-      "back",
-      "face_closeup",
-      "in_game_pose"
+    "preview_renders_dir": "C:\\Users\\wjdgu\\.gemini\\antigravity\\brain\\65831798-35d5-455d-96b4-5b96b09546a7\\scratch\\mocap_preview",
+    "preview_clips": [
+      "Combat_Idle_Monk",
+      "Combat_Idle_Yonko",
+      "Combat_Slash_Kamusari",
+      "Combat_Kick_Spin360",
+      "Combat_Kick_Flying"
     ]
   }
 }

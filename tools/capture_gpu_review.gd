@@ -18,6 +18,10 @@ const SHOT_FILES := [
 	"04_leesin_sonic_and_ward_insec.png",
 	"05_leesin_dragons_rage_kick.png",
 	"06_shanks_future_sight_counter.png",
+	"07_seq_kamusari_1_startup.png",
+	"07_seq_kamusari_2_impact2f.png",
+	"07_seq_kamusari_3_recoil.png",
+	"07_seq_kamusari_4_recovery.png",
 ]
 
 var _is_headless: bool = false
@@ -138,6 +142,7 @@ func _run_capture_suite() -> void:
 	await _capture_04_leesin_sonic_and_ward_insec()
 	await _capture_05_leesin_dragons_rage_kick()
 	await _capture_06_shanks_future_sight_counter()
+	await _capture_07_seq_kamusari_4frames()
 
 	Engine.time_scale = 1.0
 	_arena.queue_free()
@@ -325,6 +330,51 @@ func _capture_06_shanks_future_sight_counter() -> void:
 		_sim_step({}, {})
 	_clear_impact_flash_keep_vfx()
 	await _present_and_save(SHOT_FILES[6], "Shanks W Observation Future-Sight Counter")
+
+
+func _capture_07_seq_kamusari_4frames() -> void:
+	_reset_match_clean()
+	for _i in range(3):
+		_sim_step({"move_right": true}, {"move_left": true})
+	for _i in range(5):
+		_sim_step({}, {})
+	_reset_hud_banner_and_combo()
+	_snap_camera_settled()
+
+	# Shanks triggers Q (Divine Departure / Kamusari) — single uninterrupted 4-frame sequence
+	_sim_step({}, {"skill_weapon": true})
+
+	# Frame 1/4: Mid-startup crouch dash & Conqueror's Haki windup (before contact)
+	for _i in range(6):
+		_sim_step({}, {})
+	await _present_and_save(SHOT_FILES[7], "Kamusari Seq 1/4: Startup Windup & Haki Surge")
+
+	# Frame 2/4: Exact impact contact — preserve live 2F B&W impact inversion frame (NO _clear_impact_flash_keep_vfx!)
+	var gf: Node = _arena.get("game_feel") as Node
+	for _i in range(18):
+		_sim_step({}, {})
+		var impact_live := is_instance_valid(gf) and gf.has_method("is_impact_frame_active") and bool(gf.call("is_impact_frame_active"))
+		var p1_st := String(_p1.get("current_state_name"))
+		if impact_live or p1_st == "WALL_LAUNCH" or p1_st == "WALL_BOUNCE":
+			break
+	await _present_and_save(SHOT_FILES[8], "Kamusari Seq 2/4: Contact Moment (Live 2F Impact Frame)")
+
+	# Frame 3/4: Airborne recoil + full-color Kamusari crimson blade slash arc (2F flash expires naturally)
+	for _i in range(5):
+		_sim_step({}, {})
+	await _present_and_save(SHOT_FILES[9], "Kamusari Seq 3/4: Airborne Recoil & Blade Slash Trail")
+
+	# Frame 4/4: Wall-Bounce impact & landing recovery (capture cleanly with both fighters unclipped in frame)
+	for _i in range(42):
+		_sim_step({}, {})
+		var p1_st := String(_p1.get("current_state_name"))
+		if p1_st == "WALL_BOUNCE" or p1_st == "KNOCKDOWN":
+			break
+	for _i in range(28):
+		_sim_step({}, {})
+		if String(_p1.get("current_state_name")) == "KNOCKDOWN":
+			break
+	await _present_and_save(SHOT_FILES[10], "Kamusari Seq 4/4: Wall-Bounce Landing & Shanks Recovery")
 
 
 # ---------------------------------------------------------------------------

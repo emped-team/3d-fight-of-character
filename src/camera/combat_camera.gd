@@ -5,12 +5,13 @@ extends Camera3D
 ## directional impact punch, FOV kick, and instant reset.
 
 @export var base_fov: float = 38.0
-@export var min_distance: float = 9.0
-@export var max_distance: float = 17.5
-@export var min_height: float = 5.6
-@export var max_height: float = 9.8
+@export var base_distance: float = 5.10
+@export var min_distance: float = 4.80
+@export var max_distance: float = 13.8
+@export var min_height: float = 2.60
+@export var max_height: float = 6.80
 @export var follow_speed: float = 7.2
-@export var arena_clamp_radius: float = 10.5
+@export var arena_clamp_radius: float = 11.6
 
 @export var trauma_decay: float = 1.45
 @export var max_shake_offset: Vector2 = Vector2(0.42, 0.30)
@@ -22,8 +23,8 @@ extends Camera3D
 var target_a: Node3D
 var target_b: Node3D
 
-var _current_focus: Vector3 = Vector3(0.0, 1.1, 0.0)
-var _current_eye: Vector3 = Vector3(0.0, 6.8, 11.4)
+var _current_focus: Vector3 = Vector3(0.0, 0.90, 0.0)
+var _current_eye: Vector3 = Vector3(0.0, 2.65, 5.25)
 var _trauma: float = 0.0
 var _shake_time: float = 0.0
 var _punch_offset: Vector3 = Vector3.ZERO
@@ -165,13 +166,17 @@ func _compute_desired_framing() -> Dictionary:
 	if flat_mid.length() > arena_clamp_radius:
 		flat_mid = flat_mid.normalized() * arena_clamp_radius
 
-	var focus_y := clampf(maxf(mid.y, 0.0) * 0.58 + 1.08, 0.9, 4.2)
+	var peak_y := maxf(pos_a.y, pos_b.y)
+	var vert_span := absf(pos_a.y - pos_b.y)
+	var focus_y := clampf(maxf(mid.y, 0.0) * 0.72 + 0.90 + maxf(peak_y - 2.0, 0.0) * 0.25, 0.82, 4.6)
 	var focus := Vector3(flat_mid.x, focus_y, flat_mid.y)
 
 	var sep := pos_a.distance_to(pos_b)
-	var zoom_t := clampf((sep - 3.0) / 13.0, 0.0, 1.0)
-	var dist := lerpf(min_distance, max_distance, zoom_t)
-	var height := lerpf(min_height, max_height, zoom_t) + maxf(mid.y, 0.0) * 0.35
+	# Include vertical separation so high launches / wall-bounces never clip fighters behind the top HUD
+	var eff_sep := maxf(sep, vert_span * 2.35 + maxf(peak_y - 1.6, 0.0) * 1.45)
+	var zoom_t := clampf((eff_sep - 3.2) / 11.5, 0.0, 1.0)
+	var dist := clampf(lerpf(base_distance, max_distance, zoom_t), min_distance, max_distance)
+	var height := lerpf(min_height, max_height, zoom_t) + maxf(mid.y, 0.0) * 0.42
 
 	# Subtle X lead bias while keeping classic Lost Saga quarter-view (+Z looking toward -Z)
 	var eye := Vector3(focus.x * 0.92, height, focus.z + dist)

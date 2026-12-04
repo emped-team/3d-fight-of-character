@@ -780,16 +780,26 @@ func _receive_hit(attacker: FighterController, move: MoveData, is_full_charge: b
 		return {"ignored": false, "connected": true, "guarded": true, "just_guarded": is_jg}
 
 	var was_guard_broken := (current_state_name == "GUARD" and move.breaks_guard)
+	# Lore Bible §2.3: Counter-hit during opponent attack/skill startup or active promotes Lee Sin Dash D to knee_drop
+	var is_counter_hit := (
+		_get_move_phase() in ["startup", "active"]
+		or current_state_name in ["CHARGE_PREP", "CHARGE", "SKILL_Q2"]
+	)
+	var effective_move := move
+	if move.move_id == "lee_dash_d" and is_counter_hit:
+		effective_move = move.duplicate() as MoveData
+		effective_move.hit_reaction = "knee_drop"
+
 	var prev_hits := _combo_hits_taken
-	var repeat_cnt := int(_combo_move_counts.get(move.move_id, 0)) + 1
-	_combo_move_counts[move.move_id] = repeat_cnt
+	var repeat_cnt := int(_combo_move_counts.get(effective_move.move_id, 0)) + 1
+	_combo_move_counts[effective_move.move_id] = repeat_cnt
 	_combo_hits_taken += 1
 
 	var dmg_scale := 1.0 if prev_hits < 3 else maxf(0.30, 1.0 - 0.08 * float(prev_hits - 2))
 	ips_gravity_scale = 1.0 if prev_hits < 3 else (1.0 + float(prev_hits - 2) * 0.15)
 	var ips_triggered := (_combo_hits_taken >= 11) or (_combo_hits_taken >= 5 and repeat_cnt >= 3)
 
-	var final_dmg := move.damage * dmg_scale
+	var final_dmg := effective_move.damage * dmg_scale
 	if shield_hp > 0.0 and shield_timer > 0.0:
 		var absorbed := minf(shield_hp, final_dmg)
 		shield_hp -= absorbed
@@ -797,13 +807,14 @@ func _receive_hit(attacker: FighterController, move: MoveData, is_full_charge: b
 	hp = maxf(0.0, hp - final_dmg)
 	attacker.combo_count += 1
 
-	var is_imp := move.move_id in ["shanks_q_kamusari", "shanks_e_conqueror", "lee_r_dragons_rage"] or (move.move_id == "shanks_charge" and is_full_charge)
-	var is_heavy := is_imp or was_guard_broken or move.damage >= 18.0 or move.hit_reaction in ["wall_launch", "bounce", "launch"]
+	var is_imp := effective_move.move_id in ["shanks_q_kamusari", "shanks_e_conqueror", "lee_r_dragons_rage"] or (effective_move.move_id == "shanks_charge" and is_full_charge)
+	var is_heavy := is_imp or was_guard_broken or effective_move.damage >= 18.0 or effective_move.hit_reaction in ["wall_launch", "bounce", "launch"]
 	attacker.hit_landed.emit(attacker, self, {
-		"damage": final_dmg, "reaction": "ips_escape" if ips_triggered else move.hit_reaction,
+		"damage": final_dmg, "reaction": "ips_escape" if ips_triggered else effective_move.hit_reaction,
 		"guarded": false, "guard_broken": was_guard_broken, "just_guarded": false,
-		"hitstop_sec": move.hitstop_sec, "world_pos": world_pos, "vfx_tag": move.vfx_tag,
-		"move_id": move.move_id, "combo_count": attacker.combo_count, "is_heavy": is_heavy,
+		"counter_hit": is_counter_hit,
+		"hitstop_sec": effective_move.hitstop_sec, "world_pos": world_pos, "vfx_tag": effective_move.vfx_tag,
+		"move_id": effective_move.move_id, "combo_count": attacker.combo_count, "is_heavy": is_heavy,
 		"impact_frame": is_imp, "ips_triggered": ips_triggered, "ips_damage_scale": dmg_scale,
 	})
 
@@ -822,7 +833,7 @@ func _receive_hit(attacker: FighterController, move: MoveData, is_full_charge: b
 		_set_state("UKEMI")
 		return {"ignored": false, "connected": true, "guarded": false, "ips_triggered": true}
 
-	_apply_hit_reaction(move, att_dir)
+	_apply_hit_reaction(effective_move, att_dir)
 	return {"ignored": false, "connected": true, "guarded": false}
 
 

@@ -83,6 +83,8 @@ var _impact_frames_left: int = 0
 var _time_since_last_impact: float = 10.0
 var _impact_frame1_accent: Color = Color(1.0, 0.96, 0.96, 1.0)
 var _impact_frame2_accent: Color = Color(0.95, 0.12, 0.18, 1.0)
+var _impact_accent_mix: float = 0.42
+var _impact_invert_polarity: float = 0.0
 var _last_impact_move_key: String = ""
 var _last_impact_accent: Color = Color(0.95, 0.12, 0.18, 1.0)
 
@@ -124,6 +126,10 @@ func get_last_impact_move_key() -> String:
 
 func get_last_impact_accent() -> Color:
 	return _last_impact_accent
+
+
+func get_impact_invert_polarity() -> float:
+	return _impact_invert_polarity
 
 
 func is_impact_frame_allowed(hit_info: Dictionary) -> bool:
@@ -249,6 +255,9 @@ func trigger_impact_frame(
 	_impact_frames_left = 2
 	_impact_frame2_accent = accent
 	_impact_frame1_accent = accent if frame1_accent.r < 0.0 else frame1_accent
+	_impact_accent_mix = float(shader_overrides.get("accent_mix", 0.42))
+	# Lore Bible §3.1: Frame 1 = high-contrast B&W inversion (invert_polarity = 1.0)
+	_impact_invert_polarity = 1.0
 	_last_impact_accent = accent
 	impact_frame_triggered.emit(world_pos)
 
@@ -270,11 +279,11 @@ func trigger_impact_frame(
 
 	_impact_mat.set_shader_parameter("focus_uv", focus_uv)
 	_impact_mat.set_shader_parameter("accent_color", _impact_frame1_accent)
-	_impact_mat.set_shader_parameter("accent_mix", float(shader_overrides.get("accent_mix", 0.24)))
+	_impact_mat.set_shader_parameter("accent_mix", clampf(_impact_accent_mix * 0.45, 0.12, 0.28))
 	_impact_mat.set_shader_parameter("contrast_threshold", float(shader_overrides.get("contrast_threshold", 0.45)))
 	_impact_mat.set_shader_parameter("speedline_density", float(shader_overrides.get("speedline_density", 86.0)))
 	_impact_mat.set_shader_parameter("speedline_inner_radius", float(shader_overrides.get("speedline_inner_radius", 0.20)))
-	_impact_mat.set_shader_parameter("invert_polarity", 0.0)
+	_impact_mat.set_shader_parameter("invert_polarity", 1.0)
 	_impact_mat.set_shader_parameter("intensity", 0.96)
 	_impact_rect.visible = true
 
@@ -359,6 +368,7 @@ func reset() -> void:
 	_impact_remaining = 0.0
 	_impact_total = 0.0
 	_impact_frames_left = 0
+	_impact_invert_polarity = 0.0
 	_time_since_last_impact = 10.0
 	_last_impact_move_key = ""
 	Engine.time_scale = 1.0
@@ -412,17 +422,23 @@ func step_realtime(real_dt: float) -> void:
 		if _impact_remaining <= 0.0 and _impact_frames_left <= 0:
 			_impact_remaining = 0.0
 			_impact_frames_left = 0
+			_impact_invert_polarity = 0.0
 			if _impact_rect != null:
 				_impact_rect.visible = false
 			if _impact_mat != null:
 				_impact_mat.set_shader_parameter("intensity", 0.0)
-		elif not _is_headless and _impact_mat != null and _impact_total > 0.001:
-			# 2-frame sakuga flip: Frame 1 crisp B&W impact -> Frame 2 pitch-black + signature move tint
+		elif _impact_total > 0.001:
+			# Lore Bible §3.1 2-frame sakuga order:
+			# Frame 1 = high-contrast B&W inversion (invert_polarity = 1.0)
+			# Frame 2 = pitch-black + signature move color accent (invert_polarity = 0.0)
 			var elapsed_ratio := 1.0 - (_impact_remaining / _impact_total)
 			var is_frame2 := (not was_first_frame and elapsed_ratio >= 0.42)
-			_impact_mat.set_shader_parameter("invert_polarity", 1.0 if is_frame2 else 0.0)
-			_impact_mat.set_shader_parameter("accent_color", _impact_frame2_accent if is_frame2 else _impact_frame1_accent)
-			_impact_mat.set_shader_parameter("intensity", 0.96)
+			_impact_invert_polarity = 0.0 if is_frame2 else 1.0
+			if not _is_headless and _impact_mat != null:
+				_impact_mat.set_shader_parameter("invert_polarity", _impact_invert_polarity)
+				_impact_mat.set_shader_parameter("accent_color", _impact_frame2_accent if is_frame2 else _impact_frame1_accent)
+				_impact_mat.set_shader_parameter("accent_mix", _impact_accent_mix if is_frame2 else clampf(_impact_accent_mix * 0.45, 0.12, 0.28))
+				_impact_mat.set_shader_parameter("intensity", 0.96)
 
 
 func _recompute_time_scale() -> void:
